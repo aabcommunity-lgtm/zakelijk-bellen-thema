@@ -52,6 +52,68 @@
 		pick.hidden = true;
 	}
 
+
+	/* gespreksroute */
+	var route = $('#route');
+	if (route) {
+		var IC = {
+			bel: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+			klok: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+			menu: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+			team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+			ok: '<path d="m5 12 5 5 9-10"/>',
+			mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+			maan: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+			vm: '<circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/><path d="M7 15.5h10"/>',
+			wacht: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>'
+		};
+		var SC = [
+			[['bel', 'Klant belt', 'Je vaste nummer, met het netnummer van je regio.', 'Je nummer'], ['klok', 'Je bent open', 'Het is binnen je openingstijden.', 'ma–vr 08:30–17:30'], ['menu', 'Keuzemenu', 'De beller kiest zelf waar hij heen wil.', 'Toets 2: service'], ['team', 'Telefoons gaan over', 'Bij Sanne en Mark tegelijk, op mobiel en bureau.', '20 seconden'], ['ok', 'Sanne neemt op', 'Op haar mobiel, terwijl ze bij een klant is.', 'Opgenomen']],
+			[['bel', 'Klant belt', 'Je vaste nummer, met het netnummer van je regio.', 'Je nummer'], ['maan', 'Je bent dicht', 'Het is buiten je openingstijden.', 'Na 17:30'], ['klok', 'Melding', 'De beller hoort wanneer je weer bereikbaar bent.', 'Morgen vanaf 08:30'], ['vm', 'Voicemail', 'Wie wil, spreekt een bericht in.', 'Bericht van 0:42'], ['mail', 'In je mail', 'Je hoort het bericht morgenochtend terug.', 'Met nummer en tijd']],
+			[['bel', 'Klant belt', 'Je vaste nummer, met het netnummer van je regio.', 'Je nummer'], ['klok', 'Je bent open', 'Het is binnen je openingstijden.', 'ma–vr 08:30–17:30'], ['team', 'Iedereen in gesprek', 'Sanne, Mark en Lisa bellen al.', 'Alle lijnen bezet'], ['wacht', 'Wachtrij', 'De beller hoort muziek en hoeveelste hij is.', 'Je bent 2e'], ['ok', 'Mark neemt op', 'Zodra hij klaar is met zijn vorige gesprek.', 'Na 1:40']]
+		];
+		var toon = function (i) {
+			var st = SC[i];
+			route.classList.remove('go');
+			route.style.setProperty('--n', st.length);
+			route.innerHTML = '<span class="lijn"></span>' + st.map(function (s, k) {
+				return '<div class="stop' + (k === st.length - 1 ? ' eind' : '') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[s[0]] + '</svg><h3>' + s[1] + '</h3><p>' + s[2] + '</p><span class="tag">' + s[3] + '</span></div>';
+			}).join('');
+			requestAnimationFrame(function () { requestAnimationFrame(function () { route.classList.add('go'); }); });
+		};
+		var sb = $$('#scen button');
+		sb.forEach(function (b) { b.addEventListener('click', function () { sb.forEach(function (x) { x.setAttribute('aria-selected', x === b); }); toon(+b.dataset.s); }); });
+		toon(0);
+	}
+
+	/* voor wie */
+	var wt = $$('.wie-tabs button');
+	wt.forEach(function (b, i) {
+		b.addEventListener('click', function () {
+			wt.forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+			$$('.wie').forEach(function (p, k) { p.hidden = k !== i; });
+		});
+	});
+
+	/* grafiekje in het voorbeeldscherm */
+	var su = $('#s-uren');
+	if (su) {
+		su.innerHTML = [[1, 0], [4, 1], [5, 0], [3, 1], [1, 0], [2, 0], [4, 1], [3, 0], [2, 0], [1, 0]].map(function (u) {
+			return '<div>' + (u[1] ? '<i class="m" style="height:' + u[1] * 12 + 'px"></i>' : '') + '<i style="height:' + u[0] * 12 + 'px"></i></div>';
+		}).join('');
+	}
+
+	/* vaste knop op mobiel */
+	var plak = $('#plak'), held = $('.hero'), cta = $('.cta');
+	if (plak && held && 'IntersectionObserver' in window) {
+		var zichtbaar = { hero: true, cta: false };
+		var io = new IntersectionObserver(function (es) {
+			es.forEach(function (e) { zichtbaar[e.target === held ? 'hero' : 'cta'] = e.isIntersecting; });
+			plak.classList.toggle('zien', !zichtbaar.hero && !zichtbaar.cta);
+		});
+		io.observe(held); if (cta) io.observe(cta);
+	}
+
 	/* bestellen */
 	var form = $('#bestel');
 	if (!form) return;
@@ -96,7 +158,7 @@
 			(nr ? '<div class="r"><span>' + (st.soort === 'nieuw' ? 'Nummer' : 'Nummer meenemen') + '</span><b>' + esc(nr) + '</b></div>' : '<p class="leeg">Nog geen nummer gekozen.</p>') +
 			'<div class="r"><span>' + esc(p.naam) + ', ' + st.n + ' ' + (st.n > 1 ? 'gebruikers' : 'gebruiker') + '</span><span>' + eur(t) + '</span></div>' +
 			(D.jaarkorting ? '<div class="r"><span>Betaalperiode</span><span>' + (per === 'j' ? 'Per jaar' : 'Per maand') + '</span></div>' : '') +
-			'<div class="r tot"><span>Per maand</span><span>' + eur(t) + '</span></div><p class="note">Bedragen excl. btw.</p>';
+			'<div class="r tot"><span>Per maand</span><span>' + eur(t) + '</span></div><p class="note">Bedragen excl. btw.</p><div class="zeker"><span>Eerste nummer inbegrepen</span><span>Later uitbreiden of wisselen kan altijd</span></div>';
 	}
 	window.zbSom = som;
 
