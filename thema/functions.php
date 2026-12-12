@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZB_VERSIE', '1.0.2' );
+define( 'ZB_VERSIE', '1.0.3' );
 define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk-bellen-thema/main/' );
 
 /* ------------------------------------------------------------------ */
@@ -202,6 +202,16 @@ add_action( 'after_switch_theme', function () {
 	if ( ! get_page_by_path( 'bestellen' ) ) {
 		wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Bestellen', 'post_name' => 'bestellen', 'post_content' => '' ) );
 	}
+} );
+
+add_action( 'init', function () {
+	if ( get_option( 'zb_demo_pagina' ) ) {
+		return;
+	}
+	if ( ! get_page_by_path( 'demo' ) ) {
+		wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Klantomgeving bekijken', 'post_name' => 'demo', 'post_content' => '' ) );
+	}
+	update_option( 'zb_demo_pagina', 1 );
 } );
 
 function zb_pagina_url( $slug ) {

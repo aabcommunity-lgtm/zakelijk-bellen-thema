@@ -60,51 +60,27 @@ $zb_faq = array(
   <div class="wrap product-in">
    <div class="product-txt">
     <h2>Je telefonie in één overzicht</h2>
-    <p>In de app en in je browser zie je wie er belde, wie er nog teruggebeld moet worden en hoe je bereikbaar bent. Even niet storen? Eén tik en bellers gaan naar de voicemail.</p>
+    <p>In de app en in je browser zie je meteen of je bereikbaar bent, wie je nog moet terugbellen en wat er vandaag binnenkwam. Even dicht? Eén tik en bellers horen je bericht.</p>
     <ul class="vinkjes licht">
-     <li>Gemiste gesprekken met één tik terugbellen</li>
-     <li>Openingstijden en vakanties zelf aanpassen</li>
+     <li>Per nummer één belroute die je op één scherm aanpast</li>
+     <li>Gemiste gesprekken en voicemail met één tik terugbellen</li>
      <li>Collega's toevoegen zonder ons te bellen</li>
     </ul>
+<?php if ( $zb_demo = zb_pagina_url( 'demo' ) ) : ?>
+    <p><a class="btn btn-licht" href="<?php echo esc_url( $zb_demo ); ?>">Klik zelf door de klantomgeving</a></p>
+<?php endif; ?>
    </div>
    <div class="product-beeld" aria-hidden="true">
     <div class="scherm">
      <div class="scherm-bar"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Mijn omgeving</div>
-     <div class="scherm-in">
-      <div class="s-side">
-       <span class="on">Vandaag</span><span>Gesprekken</span><span>Bereikbaarheid</span><span>Team</span><span>Facturen</span>
-      </div>
-      <div class="s-main">
-       <p class="s-h">Goedemiddag, Sanne</p>
-       <div class="s-status"><i></i><div><b>Je bent bereikbaar</b><span>Gaat over op mobiel en bureautoestel</span></div><em>Niet storen</em></div>
-       <div class="s-grid">
-        <div class="s-box">
-         <p class="s-t">Vandaag</p>
-         <div class="s-kpi"><div><b>23</b><span>gesprekken</span></div><div class="m"><b>3</b><span>gemist</span></div><div><b>2:41</b><span>gem. duur</span></div></div>
-         <div class="s-uren" id="s-uren"></div>
-        </div>
-        <div class="s-box">
-         <p class="s-t">Nog terugbellen</p>
-         <ul class="s-lijst"><li><b>Bakkerij Van Dongen</b><span>14:12, belde 2 keer</span></li><li><b>06 41 28 77 90</b><span>11:37</span></li><li><b>Hoveniersbedrijf Akkers</b><span>09:20, voicemail</span></li></ul>
-        </div>
-       </div>
-      </div>
-     </div>
+     <img class="scherm-img" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/klant-desk.webp' ); ?>" width="1200" height="760" alt="" loading="lazy" decoding="async">
     </div>
     <div class="mob mob-app">
-     <div class="mob-scherm app">
-      <p class="app-h">Status</p>
-      <div class="app-st"><i></i><b>Bereikbaar</b></div>
-      <div class="app-rij"><span>Niet storen</span><span class="sw"></span></div>
-      <p class="app-h">Gemist</p>
-      <div class="app-call"><b>Bakkerij Van Dongen</b><span>14:12</span><em>Bel terug</em></div>
-      <div class="app-call"><b>06 41 28 77 90</b><span>11:37</span><em>Bel terug</em></div>
-      <div class="app-tabs"><i class="on"></i><i></i><i></i><i></i></div>
-     </div>
+     <div class="mob-scherm"><img class="mob-img" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/klant-mob.webp' ); ?>" width="390" height="800" alt="" loading="lazy" decoding="async"></div>
     </div>
    </div>
   </div>
-  <p class="wrap voorb">Voorbeeld van de klantomgeving, met verzonnen namen.</p>
+  <p class="wrap voorb">Voorbeeld van de klantomgeving, met verzonnen namen en gesprekken.</p>
  </section>
 
  <section class="band" id="hoe">
