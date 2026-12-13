@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var MERK=window.ZB_MERK||'Skywired';
+var MERK=window.ZB_MERK||'Belbereik';
 var NU={dag:1,min:10*60+24};
 var DAGEN=['ma','di','wo','do','vr','za','zo'];
 var DAGNAAM=['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
