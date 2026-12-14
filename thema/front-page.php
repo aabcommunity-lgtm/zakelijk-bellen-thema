@@ -185,6 +185,9 @@ $zb_faq = array(
     </div>
    </div>
    <?php endforeach; ?>
+<?php if ( $zb_vakl = zb_vak_links() ) : ?>
+   <p class="pervak"><span>Bekijk het voor jouw vak:</span><?php foreach ( $zb_vakl as $zb_t => $zb_u ) : ?><a href="<?php echo esc_url( $zb_u ); ?>"><?php echo esc_html( $zb_t ); ?></a><?php endforeach; ?></p>
+<?php endif; ?>
   </div>
  </section>
 

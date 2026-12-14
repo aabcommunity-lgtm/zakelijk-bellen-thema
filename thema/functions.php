@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZB_VERSIE', '1.0.4' );
+define( 'ZB_VERSIE', '1.0.5' );
 define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk-bellen-thema/main/' );
 
 /* ------------------------------------------------------------------ */
@@ -22,6 +22,16 @@ function zb_standaard() {
 		'email'       => '',
 		'mail_aan'    => get_option( 'admin_email' ),
 		'inlog_url'   => '',
+		'bedrijf_naam' => '',
+		'kvk'          => '',
+		'btw'          => '',
+		'adres'        => '',
+		'acm'          => 0,
+		'service_tijd' => '',
+		'subverwerkers' => '',
+		'storing_stand' => 'ok',
+		'storing_tekst' => '',
+		'storing_log'   => '',
 		'regios'      => "Breda|076\nEtten-Leur|076\nRoosendaal|0165\nBergen op Zoom|0164\nLandelijk|085\nRotterdam|010\nTilburg|013\nAmsterdam|020\nUtrecht|030",
 		'nummers'     => '',
 		'jaarkorting' => 10,
@@ -132,6 +142,20 @@ add_action( 'customize_register', function ( $wpc ) {
 			'mail_aan'  => array( 'Bestellingen mailen naar', 'email', 'Elke bestelling komt ook onder Aanvragen in WordPress.' ),
 			'inlog_url' => array( 'Link achter Inloggen', 'url', 'De klantomgeving van je telefonieleverancier. Leeg laten om de knop te verbergen.' ),
 		) ),
+		'zb_bedrijf'   => array( 'Bedrijfsgegevens', array(
+			'bedrijf_naam'  => array( 'Naam zoals bij de KvK', 'text', 'Staat in de voet en op de pagina\'s Voorwaarden, Privacy en Verwerkersovereenkomst. Zolang naam of KvK-nummer leeg is, staat op die pagina\'s dat het een concept is.' ),
+			'kvk'           => array( 'KvK-nummer', 'text', '' ),
+			'btw'           => array( 'Btw-nummer', 'text', '' ),
+			'adres'         => array( 'Adres', 'textarea', 'Straat en huisnummer, postcode en plaats. Eén regel per onderdeel.' ),
+			'acm'           => array( 'Geregistreerd bij de ACM als telecomaanbieder', 'checkbox', 'Pas aanvinken als de registratie rond is. Dan staat het in de voet en op de pagina Storingen.' ),
+			'service_tijd'  => array( 'Bereikbaarheid klantenservice', 'text', 'Bijvoorbeeld: werkdagen van 8.30 tot 17.30 uur. Leeg laten om niet te tonen.' ),
+			'subverwerkers' => array( 'Subverwerkers', 'textarea', 'Voor de verwerkersovereenkomst. Eén per regel: naam|wat ze doen|land.' ),
+		) ),
+		'zb_storing'   => array( 'Storingen en onderhoud', array(
+			'storing_stand' => array( 'Stand van zaken', 'select', 'Dit staat bovenaan de pagina Storingen.', array( 'ok' => 'Geen storingen', 'storing' => 'Storing', 'onderhoud' => 'Onderhoud' ) ),
+			'storing_tekst' => array( 'Toelichting', 'textarea', 'Wat is er aan de hand en wanneer verwacht je dat het over is. Alleen zichtbaar bij Storing of Onderhoud.' ),
+			'storing_log'   => array( 'Eerdere meldingen', 'textarea', 'Eén per regel: datum|titel|toelichting. De nieuwste bovenaan.' ),
+		) ),
 		'zb_nummers'   => array( 'Nummers', array(
 			'regios'  => array( "Regio's", 'textarea', 'Eén per regel: plaats|netnummer, bijv. Breda|076' ),
 			'nummers' => array( 'Vrije nummers', 'textarea', 'Eén nummer per regel. Ze verschijnen vanzelf bij de juiste regio. Geen nummers voor een regio? Dan kiest de klant alleen het netnummer.' ),
@@ -148,9 +172,13 @@ add_action( 'customize_register', function ( $wpc ) {
 	foreach ( $secties as $sid => $sectie ) {
 		$wpc->add_section( $sid, array( 'title' => $sectie[0], 'panel' => 'zb' ) );
 		foreach ( $sectie[1] as $k => $v ) {
-			$san = array( 'text' => 'sanitize_text_field', 'textarea' => 'sanitize_textarea_field', 'email' => 'sanitize_email', 'url' => 'esc_url_raw', 'number' => 'absint' );
+			$san = array( 'text' => 'sanitize_text_field', 'textarea' => 'sanitize_textarea_field', 'email' => 'sanitize_email', 'url' => 'esc_url_raw', 'number' => 'absint', 'checkbox' => 'absint', 'select' => 'sanitize_key' );
 			$wpc->add_setting( 'zb_' . $k, array( 'default' => $std[ $k ], 'sanitize_callback' => $san[ $v[1] ] ) );
-			$wpc->add_control( 'zb_' . $k, array( 'label' => $v[0], 'type' => $v[1], 'section' => $sid, 'description' => $v[2] ) );
+			$ctl = array( 'label' => $v[0], 'type' => $v[1], 'section' => $sid, 'description' => $v[2] );
+			if ( isset( $v[3] ) ) {
+				$ctl['choices'] = $v[3];
+			}
+			$wpc->add_control( 'zb_' . $k, $ctl );
 		}
 	}
 } );
@@ -265,6 +293,8 @@ function zb_velden() {
 		'naam'      => 'Naam',
 		'tel'       => 'Telefoon',
 		'mail'      => 'E-mail',
+		'vak'       => 'Soort bedrijf',
+		'moment'    => 'Terugbellen',
 	);
 }
 
@@ -285,7 +315,9 @@ add_filter( 'manage_zb_aanvraag_posts_columns', function ( $c ) {
 	return array( 'cb' => $c['cb'], 'title' => 'Bedrijf', 'zb_pakket' => 'Pakket', 'zb_nummer' => 'Nummer', 'date' => 'Datum' );
 } );
 add_action( 'manage_zb_aanvraag_posts_custom_column', function ( $kol, $id ) {
-	if ( $kol === 'zb_pakket' ) {
+	if ( $kol === 'zb_pakket' && get_post_meta( $id, '_zb_soort', true ) === 'Terugbelverzoek' ) {
+		echo esc_html( 'Terugbellen: ' . get_post_meta( $id, '_zb_tel', true ) );
+	} elseif ( $kol === 'zb_pakket' ) {
 		echo esc_html( get_post_meta( $id, '_zb_pakket', true ) . ', ' . get_post_meta( $id, '_zb_aantal', true ) . 'x' );
 	}
 	if ( $kol === 'zb_nummer' ) {
@@ -427,3 +459,5 @@ add_filter( 'auto_update_theme', function ( $update, $item ) {
 add_action( 'upgrader_process_complete', function () {
 	delete_site_transient( 'zb_update_info' );
 } );
+
+require get_theme_file_path( 'inc/paginas.php' );

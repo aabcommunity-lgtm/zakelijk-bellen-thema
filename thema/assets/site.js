@@ -104,7 +104,7 @@
 	}
 
 	/* vaste knop op mobiel */
-	var plak = $('#plak'), held = $('.hero'), cta = $('.cta');
+	var plak = $('#plak'), held = $('.hero'), cta = $('.cta') || $('#terugbel');
 	if (plak && held && 'IntersectionObserver' in window) {
 		var zichtbaar = { hero: true, cta: false };
 		var io = new IntersectionObserver(function (es) {
