@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZB_VERSIE', '1.0.8' );
+define( 'ZB_VERSIE', '1.0.9' );
 define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk-bellen-thema/main/' );
 
 /* ------------------------------------------------------------------ */
