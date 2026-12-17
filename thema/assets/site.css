@@ -27,6 +27,7 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);bac
 .bar{display:flex;align-items:center;gap:28px;height:76px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 25px Outfit,sans-serif;color:var(--bright);letter-spacing:-.02em}
 .brand img{height:36px;width:auto}.brand b{color:var(--blue);font-weight:700}
+.brand span{background:linear-gradient(180deg,#3cc0f5,#0f97dc);-webkit-background-clip:text;background-clip:text;color:transparent}.brand span b{background:linear-gradient(180deg,#1289dc,#075a9c);-webkit-background-clip:text;background-clip:text;color:transparent}
 nav.main{display:flex;gap:28px;margin-left:auto}
 nav.main a{white-space:nowrap;text-decoration:none;font-weight:500;color:var(--ink);font-size:16px}nav.main a:hover{color:var(--blue)}
 nav.main .mob{display:none}
@@ -300,6 +301,7 @@ footer .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(auto-fit,
 footer h4{color:#fff;font:600 16px Outfit,sans-serif;margin:0 0 12px}
 footer a{display:block;text-decoration:none;padding:5px 0}footer a:hover{color:#fff}
 footer .brand{color:#fff;padding:0}footer .brand b{color:var(--cloud2)}
+footer .brand span{background-image:linear-gradient(180deg,#b9e8ff,#7fd0f7)}footer .brand span b{background-image:linear-gradient(180deg,#fff,#d5eefc)}
 footer .onder{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7f9bb3}
 @media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}footer{padding-bottom:96px}}
 

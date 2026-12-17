@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZB_VERSIE', '1.0.6' );
+define( 'ZB_VERSIE', '1.0.7' );
 define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk-bellen-thema/main/' );
 
 /* ------------------------------------------------------------------ */
@@ -211,7 +211,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 add_action( 'wp_head', function () {
 	echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/outfit.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
-	echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/img/wolk.png' ) ) . '">' . "\n";
+	echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( get_theme_file_uri( 'assets/img/wolk.svg' ) ) . '">' . "\n";
 	if ( is_front_page() ) {
 		echo '<meta name="description" content="' . esc_attr( 'Zakelijk vast nummer op je mobiel, laptop en bureautoestel. Kies een nummer in je eigen regio en regel openingstijden, voicemail en doorschakelen zelf.' ) . '">' . "\n";
 	}

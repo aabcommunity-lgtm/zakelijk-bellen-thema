@@ -20,7 +20,7 @@ $zb_bedr = zb_bedrijf();
  <div class="wrap">
   <div class="cols">
    <div>
-    <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/wolk.png' ) ); ?>" alt="" width="54" height="34" loading="lazy"><span><?php echo zb_merk_html(); // phpcs:ignore ?></span></a>
+    <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/wolk.svg' ) ); ?>" alt="" width="54" height="34" loading="lazy"><span><?php echo zb_merk_html(); // phpcs:ignore ?></span></a>
     <p style="margin-top:12px;max-width:26em">Zakelijk bellen voor zzp'ers en kleine bedrijven. Vast nummer op mobiel, laptop en bureau.</p>
    </div>
    <div><h4>Product</h4><a href="<?php echo esc_url( $zb_home ); ?>#hoe">Hoe het werkt</a><a href="<?php echo esc_url( $zb_home ); ?>#functies">Mogelijkheden</a><a href="<?php echo esc_url( $zb_home ); ?>#tarieven">Tarieven</a><a href="<?php echo esc_url( home_url( '/bestellen/' ) ); ?>">Nummer kiezen</a></div>

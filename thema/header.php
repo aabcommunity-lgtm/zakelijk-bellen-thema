@@ -13,7 +13,7 @@ $zb_inlog = zb( 'inlog_url' );
 ?>
 <header class="top" id="top">
  <div class="wrap bar">
-  <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( zb( 'merk' ) ); ?>, home"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/wolk.png' ) ); ?>" alt="" width="54" height="34"><span><?php echo zb_merk_html(); // phpcs:ignore ?></span></a>
+  <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( zb( 'merk' ) ); ?>, home"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/wolk.svg' ) ); ?>" alt="" width="54" height="34"><span><?php echo zb_merk_html(); // phpcs:ignore ?></span></a>
   <nav class="main" id="nav" aria-label="Hoofdmenu">
    <a href="<?php echo esc_url( $zb_home ); ?>#hoe">Hoe het werkt</a>
    <a href="<?php echo esc_url( $zb_home ); ?>#functies">Mogelijkheden</a>

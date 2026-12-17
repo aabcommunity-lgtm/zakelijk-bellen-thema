@@ -10,7 +10,7 @@ $zb_voorw = zb_pagina_url( 'voorwaarden' );
 <?php if ( $zb_klaar ) : ?>
  <div class="wrap">
   <div class="done">
-   <img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/wolk.png' ) ); ?>" alt="" width="102" height="64">
+   <img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/wolk.svg' ) ); ?>" alt="" width="102" height="64">
    <h1 style="font-size:clamp(32px,4vw,44px)">Bedankt, je bestelling is binnen</h1>
    <p class="small" style="font-size:18px;max-width:32em">We zetten je nummer klaar en nemen contact met je op. Je krijgt een mail met je inloggegevens en hoe je de app installeert.</p>
    <a class="btn" href="<?php echo esc_url( home_url( '/' ) ); ?>">Terug naar de homepage</a>
