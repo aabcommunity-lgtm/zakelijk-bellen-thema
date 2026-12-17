@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var MERK=window.ZB_MERK||'Belbereik';
+var MERK=window.ZB_MERK||'Belwolk';
 var NU={dag:1,min:10*60+24};
 var DAGEN=['ma','di','wo','do','vr','za','zo'];
 var DAGNAAM=['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];

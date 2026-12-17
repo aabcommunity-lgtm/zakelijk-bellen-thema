@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZB_VERSIE', '1.0.5' );
+define( 'ZB_VERSIE', '1.0.6' );
 define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk-bellen-thema/main/' );
 
 /* ------------------------------------------------------------------ */
@@ -16,7 +16,7 @@ define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk
 
 function zb_standaard() {
 	return array(
-		'merk'        => 'Belbereik',
+		'merk'        => 'Belwolk',
 		'merk_vet'    => 3,
 		'telefoon'    => '',
 		'email'       => '',
@@ -136,7 +136,7 @@ add_action( 'customize_register', function ( $wpc ) {
 	$secties = array(
 		'zb_merk'      => array( 'Naam en contact', array(
 			'merk'      => array( 'Naam van het bedrijf', 'text', 'Staat in de kop, de voet en de mails.' ),
-			'merk_vet'  => array( 'Aantal letters dik gedrukt in het logo', 'number', 'Bij Belbereik is dat 3 (bel).' ),
+			'merk_vet'  => array( 'Aantal letters dik gedrukt in het logo', 'number', 'Bij Belwolk is dat 3 (bel).' ),
 			'telefoon'  => array( 'Telefoonnummer op de site', 'text', 'Leeg laten om niet te tonen.' ),
 			'email'     => array( 'E-mailadres op de site', 'email', 'Leeg laten om niet te tonen.' ),
 			'mail_aan'  => array( 'Bestellingen mailen naar', 'email', 'Elke bestelling komt ook onder Aanvragen in WordPress.' ),
@@ -244,13 +244,13 @@ add_action( 'init', function () {
 
 /* Oude merknaam eenmalig vervangen door de standaard */
 add_action( 'init', function () {
-	if ( get_option( 'zb_merk_104' ) ) {
+	if ( get_option( 'zb_merk_106' ) ) {
 		return;
 	}
-	if ( 'Skywired' === get_theme_mod( 'zb_merk' ) ) {
+	if ( in_array( get_theme_mod( 'zb_merk' ), array( 'Skywired', 'Belbereik' ), true ) ) {
 		remove_theme_mod( 'zb_merk' );
 	}
-	update_option( 'zb_merk_104', 1 );
+	update_option( 'zb_merk_106', 1 );
 } );
 
 function zb_pagina_url( $slug ) {
