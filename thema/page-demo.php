@@ -49,14 +49,14 @@ $zb_best = zb_pagina_url( 'bestellen' );
 <div class="demo-balk"><span><b>Voorbeeld</b><span class="weg"> van de klantomgeving, met verzonnen gegevens. Klik gerust overal op.</span></span><span class="rechts"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Terug naar de site</a><?php if ( $zb_best ) : ?><a class="btn-k" href="<?php echo esc_url( $zb_best ); ?>">Nummer kiezen</a><?php endif; ?></span></div>
 <div class="app">
  <aside class="side">
-  <a class="merk" href="#overzicht"><img src="<?php echo esc_url( $zb_u ); ?>/img/wolk.svg" alt=""><span data-merk></span></a>
+  <a class="merk" href="#overzicht" aria-label="<?php echo esc_attr( zb( 'merk' ) ); ?>, naar het overzicht"><img src="<?php echo esc_url( $zb_u ); ?>/img/wolk.svg" alt=""><span data-merk></span></a>
   <nav class="nav" id="nav"></nav>
   <div class="side-voet">
    <button class="ik" id="ik-knop" type="button"></button>
   </div>
  </aside>
  <header class="topmob">
-  <a class="merk" href="#overzicht"><img src="<?php echo esc_url( $zb_u ); ?>/img/wolk.svg" alt=""><span data-merk></span></a>
+  <a class="merk" href="#overzicht" aria-label="<?php echo esc_attr( zb( 'merk' ) ); ?>, naar het overzicht"><img src="<?php echo esc_url( $zb_u ); ?>/img/wolk.svg" alt=""><span data-merk></span></a>
   <button class="ik" id="ik-knop-m" type="button"></button>
  </header>
  <main class="main" id="main"></main>

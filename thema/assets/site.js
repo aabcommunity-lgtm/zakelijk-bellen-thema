@@ -154,11 +154,19 @@
 		var id = ($('#keuze input:checked') || {}).value, p = D.pakketten.filter(function (x) { return x.id === id; })[0] || D.pakketten[0];
 		if (!p) return;
 		var r = D.regios[st.regio], nr = st.soort === 'nieuw' ? (st.nummer || (r ? r.nn + '-nummer' : '')) : $('#oud').value.trim(), t = prijs(p.prijs) * st.n;
+		var jr = per === 'j' && D.jaarkorting, soortNr = st.soort === 'nieuw' ? 'Nummer' : 'Nummer meenemen', wie = st.n + ' ' + (st.n > 1 ? 'gebruikers' : 'gebruiker');
+		var tot = jr ? eur(t * 12) + ' per jaar' : eur(t) + ' per maand';
 		$('#sum').innerHTML = '<h3>Je bestelling</h3>' +
-			(nr ? '<div class="r"><span>' + (st.soort === 'nieuw' ? 'Nummer' : 'Nummer meenemen') + '</span><b>' + esc(nr) + '</b></div>' : '<p class="leeg">Nog geen nummer gekozen.</p>') +
-			'<div class="r"><span>' + esc(p.naam) + ', ' + st.n + ' ' + (st.n > 1 ? 'gebruikers' : 'gebruiker') + '</span><span>' + eur(t) + '</span></div>' +
+			(nr ? '<div class="r"><span>' + soortNr + '</span><b>' + esc(nr) + '</b></div>' : '<p class="leeg">Nog geen nummer gekozen.</p>') +
+			'<div class="r"><span>' + esc(p.naam) + ', ' + wie + '</span><span>' + eur(t) + '</span></div>' +
 			(D.jaarkorting ? '<div class="r"><span>Betaalperiode</span><span>' + (per === 'j' ? 'Per jaar' : 'Per maand') + '</span></div>' : '') +
-			'<div class="r tot"><span>Per maand</span><span>' + eur(t) + '</span></div><p class="note">Bedragen excl. btw.</p><div class="zeker"><span>Eerste nummer inbegrepen</span><span>Later uitbreiden of wisselen kan altijd</span></div>';
+			'<div class="r tot"><span>' + (jr ? 'Per jaar' : 'Per maand') + '</span><span>' + eur(jr ? t * 12 : t) + '</span></div><p class="note">' + (jr ? 'Dat is ' + eur(t) + ' per maand, met ' + D.jaarkorting + '% korting. ' : '') + 'Bedragen excl. btw.</p><div class="zeker"><span>Eerste nummer inbegrepen</span><span>Later uitbreiden of wisselen kan altijd</span></div>';
+		var ng = $('#nagaan');
+		if (ng) ng.innerHTML = '<h3>Klopt dit?</h3><dl>' +
+			'<div><dt>' + soortNr + '</dt><dd>' + (nr ? esc(nr) : 'Nog niet gekozen') + '</dd></div>' +
+			'<div><dt>Pakket</dt><dd>' + esc(p.naam) + '</dd></div>' +
+			'<div><dt>Gebruikers</dt><dd>' + st.n + '</dd></div>' +
+			'<div class="tot"><dt>Totaal</dt><dd>' + tot + (jr ? '<small>' + D.jaarkorting + '% korting, dat is ' + eur(t) + ' per maand</small>' : '') + '<small>excl. btw</small></dd></div></dl>';
 	}
 	window.zbSom = som;
 

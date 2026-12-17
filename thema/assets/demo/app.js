@@ -45,7 +45,7 @@ function maakVol(){
  return{
   bedrijf:'Bakkerij Van Dongen',ik:'sanne',dicht:false,nieuw:false,
   team:kloon(TEAM_VOL),
-  nummers:[{id:'hoofd',nr:'076 204 31 18',naam:'Hoofdnummer',route:hoofd},{id:'best',nr:'076 204 31 19',naam:'Bestellijn',route:best}],
+  nummers:[{id:'hoofd',nr:'076 123 45 67',naam:'Hoofdnummer',route:hoofd},{id:'best',nr:'076 123 45 68',naam:'Bestellijn',route:best}],
   gebruikers:3,
   gesprekken:[
    {id:1,dag:0,t:'10:16',type:'in',naam:'Hotel De Klok',nr:'076 522 18 40',via:'hoofd',door:'ruben',duur:'4:51'},
@@ -70,7 +70,7 @@ function maakVol(){
 function maakNieuw(){
  var t=[kloon(TEAM_VOL[0])];
  return{bedrijf:'Bakkerij Van Dongen',ik:'sanne',dicht:false,nieuw:true,team:t,
-  nummers:[{id:'hoofd',nr:'076 204 31 18',naam:'Hoofdnummer',route:standaardRoute(['sanne'],'Bakkerij Van Dongen')}],
+  nummers:[{id:'hoofd',nr:'076 123 45 67',naam:'Hoofdnummer',route:standaardRoute(['sanne'],'Bakkerij Van Dongen')}],
   gebruikers:1,gesprekken:[],facturen:[]};
 }
 

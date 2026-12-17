@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZB_VERSIE', '1.0.7' );
+define( 'ZB_VERSIE', '1.0.8' );
 define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk-bellen-thema/main/' );
 
 /* ------------------------------------------------------------------ */
@@ -22,6 +22,7 @@ function zb_standaard() {
 		'email'       => '',
 		'mail_aan'    => get_option( 'admin_email' ),
 		'inlog_url'   => '',
+		'voorbeeld_nr' => '',
 		'bedrijf_naam' => '',
 		'kvk'          => '',
 		'btw'          => '',
@@ -141,6 +142,7 @@ add_action( 'customize_register', function ( $wpc ) {
 			'email'     => array( 'E-mailadres op de site', 'email', 'Leeg laten om niet te tonen.' ),
 			'mail_aan'  => array( 'Bestellingen mailen naar', 'email', 'Elke bestelling komt ook onder Aanvragen in WordPress.' ),
 			'inlog_url' => array( 'Link achter Inloggen', 'url', 'De klantomgeving van je telefonieleverancier. Leeg laten om de knop te verbergen.' ),
+			'voorbeeld_nr' => array( 'Nummer in de voorbeeldschermen', 'text', 'Zet hier een nummer van jezelf. Leeg laten toont 076 123 45 67.' ),
 		) ),
 		'zb_bedrijf'   => array( 'Bedrijfsgegevens', array(
 			'bedrijf_naam'  => array( 'Naam zoals bij de KvK', 'text', 'Staat in de voet en op de pagina\'s Voorwaarden, Privacy en Verwerkersovereenkomst. Zolang naam of KvK-nummer leeg is, staat op die pagina\'s dat het een concept is.' ),
@@ -253,6 +255,53 @@ add_action( 'init', function () {
 	update_option( 'zb_merk_106', 1 );
 } );
 
+/* Nummer in de voorbeeldschermen */
+function zb_voorbeeld_nr() {
+	return zb( 'voorbeeld_nr' ) ?: '076 123 45 67';
+}
+
+/* Eenmalig opruimen: voorbeeldpagina van WordPress en mailadres als weergavenaam */
+add_action( 'init', function () {
+	if ( get_option( 'zb_opruim_108' ) ) {
+		return;
+	}
+	$p = get_page_by_path( 'sample-page' );
+	if ( $p && false !== strpos( $p->post_content, 'This is an example page' ) ) {
+		wp_trash_post( $p->ID );
+	}
+	foreach ( get_users( array( 'capability' => 'edit_posts' ) ) as $u ) {
+		if ( is_email( $u->display_name ) || is_email( $u->nickname ) ) {
+			wp_update_user( array( 'ID' => $u->ID, 'display_name' => 'Atlas', 'nickname' => 'Atlas' ) );
+		}
+	}
+	update_option( 'zb_opruim_108', 1 );
+}, 20 );
+
+/* Gebruikers niet openbaar: geen lijst via de REST API, geen auteurspagina, niet in de sitemap */
+add_filter( 'rest_endpoints', function ( $e ) {
+	if ( ! is_user_logged_in() ) {
+		foreach ( array_keys( $e ) as $k ) {
+			if ( 0 === strpos( $k, '/wp/v2/users' ) ) {
+				unset( $e[ $k ] );
+			}
+		}
+	}
+	return $e;
+} );
+add_action( 'template_redirect', function () {
+	if ( is_author() || isset( $_GET['author'] ) ) { // phpcs:ignore
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+} );
+add_filter( 'wp_sitemaps_add_provider', function ( $p, $naam ) {
+	return 'users' === $naam ? false : $p;
+}, 10, 2 );
+add_filter( 'oembed_response_data', function ( $d ) {
+	unset( $d['author_name'], $d['author_url'] );
+	return $d;
+} );
+
 function zb_pagina_url( $slug ) {
 	$p = get_page_by_path( $slug );
 	return ( $p && $p->post_status === 'publish' ) ? get_permalink( $p ) : '';
@@ -360,7 +409,7 @@ function zb_bestellen_verwerk() {
 			$pakket = $p;
 		}
 	}
-	if ( ! $pakket || $d['bedrijf'] === '' || $d['naam'] === '' || ! is_email( $d['mail'] ) ) {
+	if ( ! $pakket || $d['bedrijf'] === '' || $d['naam'] === '' || ! is_email( $d['mail'] ) || ( zb_pagina_url( 'voorwaarden' ) && $in( 'akkoord' ) === '' ) ) {
 		wp_safe_redirect( add_query_arg( 'fout', '1', $terug ) );
 		exit;
 	}

@@ -5,6 +5,7 @@ $zb_klaar = isset( $_GET['klaar'] ); // phpcs:ignore
 $zb_fout  = isset( $_GET['fout'] ); // phpcs:ignore
 $zb_korting = (int) zb( 'jaarkorting' );
 $zb_voorw = zb_pagina_url( 'voorwaarden' );
+$zb_priv  = zb_pagina_url( 'privacy' );
 ?>
 <main id="inhoud">
 <?php if ( $zb_klaar ) : ?>
@@ -77,10 +78,12 @@ $zb_voorw = zb_pagina_url( 'voorwaarden' );
      <label>Je naam<input name="naam" id="f-naam" required autocomplete="name"></label>
      <label>Telefoon<input name="tel" id="f-tel" type="tel" autocomplete="tel"></label>
      <label class="vol">E-mail<input name="mail" id="f-mail" type="email" required autocomplete="email"></label>
+     <div class="vol nagaan" id="nagaan" aria-live="polite"></div>
      <?php if ( $zb_voorw ) : ?>
-     <label class="vol vink"><input type="checkbox" required id="f-akkoord"> <span>Ik ga akkoord met de <a href="<?php echo esc_url( $zb_voorw ); ?>" target="_blank" rel="noopener">voorwaarden</a></span></label>
+     <label class="vol vink"><input type="checkbox" required id="f-akkoord" name="akkoord" value="1"> <span>Ik ga akkoord met de <a href="<?php echo esc_url( $zb_voorw ); ?>" target="_blank" rel="noopener">algemene voorwaarden</a><?php if ( $zb_priv ) : ?> en heb de <a href="<?php echo esc_url( $zb_priv ); ?>" target="_blank" rel="noopener">privacyverklaring</a> gelezen<?php endif; ?>.</span></label>
      <?php endif; ?>
      <div class="nav2 vol"><button type="button" class="btn ghost" data-next="2">Terug</button><button class="btn" type="submit">Bestelling afronden</button></div>
+     <p class="vol small hierna">Je rekent nu nog niets af. Na het afronden zetten we je nummer klaar en nemen we contact met je op. Daarna krijg je een mail met je inloggegevens en de uitleg voor de app.</p>
     </div>
    </div>
   </div>

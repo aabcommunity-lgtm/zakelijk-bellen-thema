@@ -42,7 +42,7 @@ $zb_faq = array(
     </div>
     <div class="mob mob-hero" aria-hidden="true">
      <div class="mob-scherm bel">
-      <p class="via">Zakelijk · <span data-nr>076 204 31 18</span></p>
+      <p class="via">Zakelijk · <span data-nr><?php echo esc_html( zb_voorbeeld_nr() ); ?></span></p>
       <div class="av groot">BV</div>
       <p class="naam">Bakkerij Van Dongen</p>
       <p class="sub">belt je bedrijfsnummer</p>
@@ -117,7 +117,7 @@ $zb_faq = array(
     <article class="b">
      <h3>Voicemail in je mail</h3><p>Elk bericht komt als geluidsbestand in je inbox.</p>
      <div class="ui ui-mail" aria-hidden="true">
-      <p><b>Nieuwe voicemail</b><span>van 06 41 28 77 90</span></p>
+      <p><b>Nieuwe voicemail</b><span>van 06 •• •• 77 90</span></p>
       <div class="speel"><i></i><span class="golf"></span><em>0:42</em></div>
      </div>
     </article>
@@ -131,7 +131,7 @@ $zb_faq = array(
      <div><h3>Bellen met je vaste nummer vanaf je mobiel</h3><p>Je belt via de app. De klant ziet je bedrijfsnummer, nooit je privénummer. Werk en privé blijven netjes gescheiden op één telefoon.</p></div>
      <div class="ui ui-uit" aria-hidden="true">
       <p class="k">Je belt als</p>
-      <p class="nr"><span data-nr>076 204 31 18</span></p>
+      <p class="nr"><span data-nr><?php echo esc_html( zb_voorbeeld_nr() ); ?></span></p>
       <p class="k">naar</p>
       <p class="nr klein">Installatiebedrijf Brouwers</p>
      </div>
