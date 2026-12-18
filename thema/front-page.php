@@ -104,20 +104,38 @@ $zb_faq = array(
     <h2>Alles wat een zakelijke lijn nodig heeft</h2>
     <p>Je stelt het in de app of in je browser in, en het werkt meteen. Je hoeft er niemand voor te bellen.</p>
    </div>
-   <ul class="opties">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Openingstijden</b><span>Per dag en per feestdag</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><div><b>Voicemail in je mail</b><span>Als geluidsbestand in je inbox</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/></svg><div><b>Keuzemenu</b><span>Toets 1 voor verkoop</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 11h8"/></svg><div><b>Welkomstbericht</b><span>Je eigen begroeting</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="2.2"/><circle cx="12" cy="8" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M3 18.5c.3-2.5 1.4-4 3-4s2.7 1.5 3 4M9 18.5c.3-2.5 1.400-4 3-4s2.7 1.5 3 4M15 18.5c.3-2.5 1.400-4 3-4s2.7 1.5 3 4"/></svg><div><b>Wachtrij</b><span>Bellers blijven aan de lijn</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.5V6l9-2v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/></svg><div><b>Wachtmuziek</b><span>Muziek tijdens het wachten</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-4a5 5 0 0 1 5-5h10.5"/><path d="m15.5 5 4 4-4 4"/></svg><div><b>Doorschakelen</b><span>Niet opgenomen, dan door</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15.5M16 4.5 19.5 8 16 11.5M20 16H4.5M8 12.5 4.5 16 8 19.5"/></svg><div><b>Doorverbinden</b><span>Naar een collega die vrij is</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg><div><b>Gesprekken opnemen</b><span>Later terugluisteren</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 17.5h3"/></svg><div><b>Bellen met je mobiel</b><span>De klant ziet je zakelijke nummer</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5.5" width="14" height="9.5" rx="1.5"/><path d="M2.5 18.5h19"/></svg><div><b>Bellen vanuit je browser</b><span>Met een headset achter je laptop</span></div></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg><div><b>Koppeling met je CRM</b><span>Zie wie er belt</span></div></li>
-   </ul>
+   <div class="groepen">
+    <section class="grp">
+     <h3>Als iemand belt</h3>
+     <p>Wat de beller hoort en waar hij uitkomt.</p>
+     <ul class="opties">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 11h8"/></svg><div><b>Welkomstbericht</b><span>Je eigen begroeting</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/></svg><div><b>Keuzemenu</b><span>Toets 1 voor verkoop</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="2.2"/><circle cx="12" cy="8" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M3 18.5c.3-2.5 1.4-4 3-4s2.7 1.5 3 4M9 18.5c.3-2.5 1.400-4 3-4s2.7 1.5 3 4M15 18.5c.3-2.5 1.400-4 3-4s2.7 1.5 3 4"/></svg><div><b>Wachtrij</b><span>Bellers blijven aan de lijn</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.5V6l9-2v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/></svg><div><b>Wachtmuziek</b><span>Muziek tijdens het wachten</span></div></li>
+     </ul>
+    </section>
+    <section class="grp">
+     <h3>Als je niet kunt opnemen</h3>
+     <p>Je mist geen gesprek meer.</p>
+     <ul class="opties">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Openingstijden</b><span>Per dag en per feestdag</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-4a5 5 0 0 1 5-5h10.5"/><path d="m15.5 5 4 4-4 4"/></svg><div><b>Doorschakelen</b><span>Niet opgenomen, dan door</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15.5M16 4.5 19.5 8 16 11.5M20 16H4.5M8 12.5 4.5 16 8 19.5"/></svg><div><b>Doorverbinden</b><span>Naar een collega die vrij is</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><div><b>Voicemail in je mail</b><span>Als geluidsbestand in je inbox</span></div></li>
+     </ul>
+    </section>
+    <section class="grp">
+     <h3>Zelf bellen en bijhouden</h3>
+     <p>Met je zakelijke nummer, op elk apparaat.</p>
+     <ul class="opties">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 17.5h3"/></svg><div><b>Bellen met je mobiel</b><span>De klant ziet je zakelijke nummer</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5.5" width="14" height="9.5" rx="1.5"/><path d="M2.5 18.5h19"/></svg><div><b>Bellen vanuit je browser</b><span>Met een headset achter je laptop</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg><div><b>Gesprekken opnemen</b><span>Later terugluisteren</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg><div><b>Koppeling met je CRM</b><span>Zie wie er belt</span></div></li>
+     </ul>
+    </section>
+   </div>
    <p class="fx-meer">Welke opties in welk pakket zitten, zie je bij de <a href="#tarieven">tarieven</a>.</p>
   </div>
  </section>
