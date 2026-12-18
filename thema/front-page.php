@@ -104,93 +104,20 @@ $zb_faq = array(
     <h2>Alles wat een zakelijke lijn nodig heeft</h2>
     <p>Je stelt het in de app of in je browser in, en het werkt meteen. Je hoeft er niemand voor te bellen.</p>
    </div>
-   <div class="bento">
-    <article class="b b-breed">
-     <div><h3>Openingstijden en feestdagen</h3><p>Stel per dag in wanneer je bereikbaar bent. Buiten die tijden hoort de beller een melding en kan hij iets inspreken.</p></div>
-     <div class="ui ui-tijden" aria-hidden="true">
-      <div><span>ma – vr</span><b>08:30 – 17:30</b></div>
-      <div><span>zaterdag</span><b>10:00 – 14:00</b></div>
-      <div class="dicht"><span>zondag</span><b>gesloten</b></div>
-      <div class="dicht"><span>2e kerstdag</span><b>gesloten</b></div>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Voicemail in je mail</h3><p>Elk bericht komt als geluidsbestand in je inbox.</p>
-     <div class="ui ui-mail" aria-hidden="true">
-      <p><b>Nieuwe voicemail</b><span>van 06 •• •• 77 90</span></p>
-      <div class="speel"><i></i><span class="golf"></span><em>0:42</em></div>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Keuzemenu</h3><p>Laat bellers kiezen waar ze heen willen.</p>
-     <div class="ui ui-menu" aria-hidden="true">
-      <div><kbd>1</kbd>Verkoop</div><div><kbd>2</kbd>Service</div><div><kbd>3</kbd>Administratie</div>
-     </div>
-    </article>
-    <article class="b b-breed">
-     <div><h3>Bellen met je vaste nummer vanaf je mobiel</h3><p>Je belt via de app. De klant ziet je bedrijfsnummer, nooit je privénummer. Werk en privé blijven netjes gescheiden op één telefoon.</p></div>
-     <div class="ui ui-uit" aria-hidden="true">
-      <p class="k">Je belt als</p>
-      <p class="nr"><span data-nr><?php echo esc_html( zb_voorbeeld_nr() ); ?></span></p>
-      <p class="k">naar</p>
-      <p class="nr klein">Installatiebedrijf Brouwers</p>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Doorschakelen</h3><p>Niet opgenomen? Dan gaat het gesprek door.</p>
-     <div class="ui ui-door" aria-hidden="true">
-      <div><span>Sanne</span><em>20 sec</em></div><div><span>Mark, mobiel</span><em>20 sec</em></div><div><span>Voicemail</span></div>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Zien wie er beschikbaar is</h3><p>Verbind door naar wie vrij is.</p>
-     <div class="ui ui-team" aria-hidden="true">
-      <div><i class="g"></i>Sanne<span>beschikbaar</span></div><div><i class="r"></i>Mark<span>in gesprek</span></div><div><i class="o"></i>Lisa<span>afwezig</span></div>
-     </div>
-    </article>
-    <article class="b b-breed">
-     <div><h3>Wachtrij met wachtmuziek</h3><p>Is iedereen in gesprek, dan blijft de beller aan de lijn. Hij hoort muziek en hoe lang het ongeveer duurt, en komt bij de eerste die vrij is.</p></div>
-     <div class="ui ui-rij" aria-hidden="true">
-      <p>Je bent nummer <b>2</b> in de wachtrij</p>
-      <span class="balk"><i></i></span>
-      <div class="speel muziek"><i></i><span class="golf"></span><em>wachtmuziek</em></div>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Welkomstbericht</h3><p>De beller hoort eerst je eigen begroeting.</p>
-     <div class="ui ui-welkom" aria-hidden="true">
-      <p>Welkom bij Bakkerij Van Dongen. We nemen zo op.</p>
-      <div class="speel"><i></i><span class="golf"></span><em>0:06</em></div>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Gesprekken opnemen</h3><p>Luister een gesprek later nog eens terug.</p>
-     <div class="ui ui-opname" aria-hidden="true">
-      <div><i></i><span>Opname loopt</span><em>03:12</em></div>
-      <div class="oud"><span>Gisteren, 14:05</span><em>06:48</em></div>
-     </div>
-    </article>
-    <article class="b b-breed">
-     <div><h3>Bellen vanuit je browser</h3><p>Zit je toch achter je laptop, dan bel je daar. Headset op, geen toestel nodig. Je mobiel gaat gewoon mee over.</p></div>
-     <div class="ui ui-browser" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i><span>Bellen</span></div>
-      <div class="gesprek"><div class="av">IB</div><p><b>Installatiebedrijf Brouwers</b><span>In gesprek, 02:14</span></p><em></em></div>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Koppeling met je CRM</h3><p>Zie wie er belt voordat je opneemt.</p>
-     <div class="ui ui-crm" aria-hidden="true">
-      <p class="k">Inkomend gesprek</p>
-      <p><b>Marieke Smits</b><span>Smits Interieur</span></p>
-     </div>
-    </article>
-    <article class="b">
-     <h3>Meer nummers</h3><p>Een eigen nummer per afdeling of vestiging.</p>
-     <div class="ui ui-nrs" aria-hidden="true">
-      <div><span>Hoofdnummer</span><b>076</b></div><div><span>Bestellijn</span><b>076</b></div><div><span>Landelijk</span><b>085</b></div>
-     </div>
-    </article>
-   </div>
+   <ul class="opties">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Openingstijden</b><span>Per dag en per feestdag</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg><div><b>Voicemail in je mail</b><span>Als geluidsbestand in je inbox</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/></svg><div><b>Keuzemenu</b><span>Toets 1 voor verkoop</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 11h8"/></svg><div><b>Welkomstbericht</b><span>Je eigen begroeting</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="8" r="2.2"/><circle cx="12" cy="8" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M3 18.5c.3-2.5 1.4-4 3-4s2.7 1.5 3 4M9 18.5c.3-2.5 1.400-4 3-4s2.7 1.5 3 4M15 18.5c.3-2.5 1.400-4 3-4s2.7 1.5 3 4"/></svg><div><b>Wachtrij</b><span>Bellers blijven aan de lijn</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.5V6l9-2v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/></svg><div><b>Wachtmuziek</b><span>Muziek tijdens het wachten</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-4a5 5 0 0 1 5-5h10.5"/><path d="m15.5 5 4 4-4 4"/></svg><div><b>Doorschakelen</b><span>Niet opgenomen, dan door</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15.5M16 4.5 19.5 8 16 11.5M20 16H4.5M8 12.5 4.5 16 8 19.5"/></svg><div><b>Doorverbinden</b><span>Naar een collega die vrij is</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/></svg><div><b>Gesprekken opnemen</b><span>Later terugluisteren</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 17.5h3"/></svg><div><b>Bellen met je mobiel</b><span>De klant ziet je zakelijke nummer</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5.5" width="14" height="9.5" rx="1.5"/><path d="M2.5 18.5h19"/></svg><div><b>Bellen vanuit je browser</b><span>Met een headset achter je laptop</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg><div><b>Koppeling met je CRM</b><span>Zie wie er belt</span></div></li>
+   </ul>
    <p class="fx-meer">Welke opties in welk pakket zitten, zie je bij de <a href="#tarieven">tarieven</a>.</p>
   </div>
  </section>
