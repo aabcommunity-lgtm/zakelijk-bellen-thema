@@ -148,7 +148,50 @@ $zb_faq = array(
       <div><i class="g"></i>Sanne<span>beschikbaar</span></div><div><i class="r"></i>Mark<span>in gesprek</span></div><div><i class="o"></i>Lisa<span>afwezig</span></div>
      </div>
     </article>
+    <article class="b b-breed">
+     <div><h3>Wachtrij met wachtmuziek</h3><p>Is iedereen in gesprek, dan blijft de beller aan de lijn. Hij hoort muziek en hoe lang het ongeveer duurt, en komt bij de eerste die vrij is.</p></div>
+     <div class="ui ui-rij" aria-hidden="true">
+      <p>Je bent nummer <b>2</b> in de wachtrij</p>
+      <span class="balk"><i></i></span>
+      <div class="speel muziek"><i></i><span class="golf"></span><em>wachtmuziek</em></div>
+     </div>
+    </article>
+    <article class="b">
+     <h3>Welkomstbericht</h3><p>De beller hoort eerst je eigen begroeting.</p>
+     <div class="ui ui-welkom" aria-hidden="true">
+      <p>Welkom bij Bakkerij Van Dongen. We nemen zo op.</p>
+      <div class="speel"><i></i><span class="golf"></span><em>0:06</em></div>
+     </div>
+    </article>
+    <article class="b">
+     <h3>Gesprekken opnemen</h3><p>Luister een gesprek later nog eens terug.</p>
+     <div class="ui ui-opname" aria-hidden="true">
+      <div><i></i><span>Opname loopt</span><em>03:12</em></div>
+      <div class="oud"><span>Gisteren, 14:05</span><em>06:48</em></div>
+     </div>
+    </article>
+    <article class="b b-breed">
+     <div><h3>Bellen vanuit je browser</h3><p>Zit je toch achter je laptop, dan bel je daar. Headset op, geen toestel nodig. Je mobiel gaat gewoon mee over.</p></div>
+     <div class="ui ui-browser" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>Bellen</span></div>
+      <div class="gesprek"><div class="av">IB</div><p><b>Installatiebedrijf Brouwers</b><span>In gesprek, 02:14</span></p><em></em></div>
+     </div>
+    </article>
+    <article class="b">
+     <h3>Koppeling met je CRM</h3><p>Zie wie er belt voordat je opneemt.</p>
+     <div class="ui ui-crm" aria-hidden="true">
+      <p class="k">Inkomend gesprek</p>
+      <p><b>Marieke Smits</b><span>Smits Interieur</span></p>
+     </div>
+    </article>
+    <article class="b">
+     <h3>Meer nummers</h3><p>Een eigen nummer per afdeling of vestiging.</p>
+     <div class="ui ui-nrs" aria-hidden="true">
+      <div><span>Hoofdnummer</span><b>076</b></div><div><span>Bestellijn</span><b>076</b></div><div><span>Landelijk</span><b>085</b></div>
+     </div>
+    </article>
    </div>
+   <p class="fx-meer">Welke opties in welk pakket zitten, zie je bij de <a href="#tarieven">tarieven</a>.</p>
   </div>
  </section>
 
