@@ -12,7 +12,7 @@ $zb_img     = function ( $naam, $alt, $sizes, $extra = '' ) {
 };
 $zb_faq = array(
 	array( 'Kan ik mijn huidige nummer houden?', 'Ja. Kies bij het bestellen voor nummer meenemen. Wij regelen het overzetten met je huidige aanbieder. Tot de overstapdag blijft je oude aansluiting gewoon werken.' ),
-	array( 'Heb ik een speciaal toestel nodig?', 'Nee. De app werkt op iPhone en Android, en op je laptop bel je via de browser. Wil je toch een toestel op je bureau, dan leveren we dat ingesteld.' ),
+	array( 'Heb ik een speciaal toestel nodig?', 'Nee. De app werkt op iPhone en Android, en op je laptop bel je via de browser. Een headset is handig, meer heb je niet nodig.' ),
 	array( 'Ziet de klant mijn privénummer?', 'Nee. Bel je via de app, dan ziet de klant je zakelijke nummer.' ),
 	array( 'Zit ik ergens aan vast?', 'Een maandabonnement zeg je per maand op.' . ( $zb_korting ? ' Kies je voor een jaar, dan betaal je minder en loopt het contract een jaar.' : '' ) ),
 	array( 'Wat als mijn internet eruit ligt?', 'Dan gaan gesprekken naar je mobiel of naar de voicemail, zoals je dat hebt ingesteld.' ),
@@ -25,7 +25,7 @@ $zb_faq = array(
   <div class="wrap hero-in">
    <div class="hero-txt">
     <h1>Je vaste nummer, gewoon op je mobiel</h1>
-    <p class="lead">Bel en word gebeld op je zakelijke nummer, waar je ook zit. Op je telefoon, je laptop of het toestel op je bureau. Openingstijden, voicemail en doorschakelen stel je zelf in.</p>
+    <p class="lead">Bel en word gebeld op je zakelijke nummer, waar je ook zit. Op je telefoon of op je laptop. Openingstijden, voicemail en doorschakelen stel je zelf in.</p>
     <div class="pick" id="pick">
      <p class="lbl">Kies een nummer in jouw regio</p>
      <div class="regios" id="regio" role="group" aria-label="Regio"></div>
@@ -52,7 +52,7 @@ $zb_faq = array(
    </div>
   </div>
   <div class="wrap overal">
-   <span>Werkt op</span><b>iPhone</b><b>Android</b><b>laptop en pc</b><b>bureautoestel</b>
+   <span>Werkt op</span><b>iPhone</b><b>Android</b><b>laptop en pc</b>
   </div>
  </section>
 
@@ -136,7 +136,7 @@ $zb_faq = array(
      </ul>
     </section>
    </div>
-   <p class="fx-meer">Welke opties in welk pakket zitten, zie je bij de <a href="#tarieven">tarieven</a>.</p>
+   <p class="fx-meer">Welke opties in welk pakket zitten, zie je in de <a href="#vergelijk">vergelijking</a> bij de tarieven.</p>
   </div>
  </section>
 
@@ -154,7 +154,7 @@ $zb_faq = array(
    <?php
    $zb_pk  = zb_pakketten();
    $zb_wie = array(
-	   array( 'laptop', 'Ondernemer werkt op zijn laptop', 'Eén nummer, overal bereikbaar', 'Je zit bij een klant, in de auto of thuis aan de keukentafel. Je zakelijke nummer gaat gewoon mee in je broekzak, en na werktijd zet je het met één tik op voicemail.' ),
+	   array( 'vak-installateur', 'Vakman met gereedschapsgordel bij zijn bus', 'Eén nummer, overal bereikbaar', 'Je zit bij een klant, in de auto of thuis aan de keukentafel. Je zakelijke nummer gaat gewoon mee in je broekzak, en na werktijd zet je het met één tik op voicemail.' ),
 	   array( 'bureau', 'Medewerker aan de telefoon op kantoor', 'Samen de telefoon doen', 'Een klant belt, en wie vrij is neemt op. Lukt dat niet, dan gaat het gesprek door naar een collega. Iedereen ziet wie er gebeld heeft, dus niemand wordt vergeten.' ),
 	   array( 'monitor', 'Medewerker achter twee beeldschermen', 'Een vaste lijn die klaar is voor drukte', 'Met een keuzemenu komt de beller meteen bij de goede afdeling. In een wachtrij hoort hij hoeveelste hij is. Gesprekken kun je opnemen voor training of afspraken.' ),
    );
@@ -179,53 +179,28 @@ $zb_faq = array(
   </div>
  </section>
 
- <section class="svc" id="service">
-  <div class="wrap svc-in">
-   <div class="svc-foto">
-    <div class="f1"><?php echo $zb_img( 'rack', 'Technicus werkt aan de bekabeling in een serverkast', '(max-width:860px) 80vw, 36vw', 'loading="lazy"' ); // phpcs:ignore ?></div>
-    <div class="f2"><?php echo $zb_img( 'toestel', 'Monteur sluit een bureautoestel aan', '(max-width:860px) 60vw, 24vw', 'loading="lazy"' ); // phpcs:ignore ?></div>
-   </div>
-   <div class="svc-txt">
-    <h2>Toestellen op het bureau? Die sluiten wij aan.</h2>
-    <p>Veel bedrijven willen naast de app ook gewoon een telefoon op tafel. Wij leveren de toestellen, zetten ze klaar met jullie nummers en komen ze aansluiten. Is je netwerk er niet op berekend, dan zeggen we dat vooraf.</p>
-    <ul class="vinkjes licht">
-     <li>Toestellen ingesteld geleverd, stekker erin en bellen</li>
-     <li>We kijken mee of je netwerk het aankan</li>
-     <li>Je huidige nummers zetten we voor je over</li>
-    </ul>
-    <?php if ( $zb_tel ) : ?>
-    <a class="btn white" href="<?php echo esc_url( zb_tel_link( $zb_tel ) ); ?>">Bel ons: <?php echo esc_html( $zb_tel ); ?></a>
-    <?php else : ?>
-    <a class="btn white" href="#vragen">Vraag het ons</a>
-    <?php endif; ?>
-   </div>
-  </div>
- </section>
-
  <section class="band fx" id="overstappen">
-  <div class="wrap">
-   <div class="kop">
+  <div class="wrap over">
+   <div class="over-txt">
     <h2>Overstappen met je eigen nummer</h2>
     <p>Je houdt het nummer dat al op je bus, je visitekaartjes en je website staat. Het overzetten regelen wij.</p>
    </div>
-   <ol class="stappen">
-    <li><b>Je kiest nummer meenemen</b><span>Bij het bestellen vul je je huidige nummer en je aanbieder in.</span></li>
-    <li><b>Wij regelen de overstap</b><span>We vragen het nummer aan bij je oude aanbieder en spreken een overstapdag af.</span></li>
-    <li><b>Je nummer gaat over</b><span>Tot die dag werkt alles zoals nu. Daarna gaat je nummer over in de app.</span></li>
+   <ol class="ovlijn">
+    <li><em>Vandaag</em><b>Je bestelt en kiest nummer meenemen</b><span>Je vult je huidige nummer en je aanbieder in.</span></li>
+    <li><em>De dagen daarna</em><b>Wij regelen de overstap</b><span>We vragen het nummer aan bij je oude aanbieder en spreken een overstapdag af. Je oude aansluiting blijft al die tijd werken.</span></li>
+    <li><em>Overstapdag</em><b>Je nummer gaat over</b><span>Vanaf dat moment komen je gesprekken binnen in de app.</span></li>
    </ol>
   </div>
  </section>
 
  <section class="band" id="tarieven">
   <div class="wrap">
-   <div class="kop">
+   <div class="kop-mid">
     <h2>Tarieven</h2>
-    <div>
-     <p style="margin-bottom:16px">Prijs per gebruiker per maand, excl. btw. Je eerste nummer zit erbij.</p>
-     <?php if ( $zb_korting ) : ?>
-     <div class="toggle" role="group" aria-label="Betaalperiode"><button type="button" aria-pressed="true" data-per="m">Per maand</button><button type="button" aria-pressed="false" data-per="j">Per jaar, <?php echo esc_html( $zb_korting ); ?>% korting</button></div>
-     <?php endif; ?>
-    </div>
+    <p>Prijs per gebruiker per maand, excl. btw. Je eerste nummer zit erbij.</p>
+    <?php if ( $zb_korting ) : ?>
+    <div class="toggle" role="group" aria-label="Betaalperiode"><button type="button" aria-pressed="true" data-per="m">Per maand</button><button type="button" aria-pressed="false" data-per="j">Per jaar, <?php echo esc_html( $zb_korting ); ?>% korting</button></div>
+    <?php endif; ?>
    </div>
    <div class="plans" id="plans">
     <?php foreach ( $zb_pk as $zb_p ) : ?>
@@ -240,6 +215,19 @@ $zb_faq = array(
     </div>
     <?php endforeach; ?>
    </div>
+   <?php $zb_vgl = zb_vergelijk(); if ( $zb_vgl ) : ?>
+   <div class="vgl" id="vergelijk">
+    <h3>Wat zit in welk pakket</h3>
+    <table>
+     <thead><tr><td></td><?php foreach ( $zb_pk as $zb_p ) : ?><th scope="col"><?php echo esc_html( $zb_p['naam'] ); ?></th><?php endforeach; ?></tr></thead>
+     <tbody>
+     <?php foreach ( $zb_vgl as $zb_rij ) : ?>
+      <tr><th scope="row"><?php echo esc_html( $zb_rij[0] ); ?></th><?php foreach ( $zb_rij[1] as $zb_c ) : ?><td><?php if ( true === $zb_c ) : ?><i class="ja"><span class="sr">ja</span></i><?php elseif ( false === $zb_c ) : ?><i class="nee"><span class="sr">nee</span></i><?php else : ?><?php echo esc_html( $zb_c ); ?><?php endif; ?></td><?php endforeach; ?></tr>
+     <?php endforeach; ?>
+     </tbody>
+    </table>
+   </div>
+   <?php endif; ?>
    <div class="tar-onder">
     <p><b>Altijd inbegrepen</b>Je eerste nummer, de app voor iPhone en Android, bellen via de browser en je eigen omgeving.</p>
     <p><b>Meer nummers</b><?php echo zb( 'extra_nr' ) ? 'Extra nummer ' . esc_html( zb_eur( zb_prijs_getal( zb( 'extra_nr' ) ) ) ) . ' per maand.' : 'Voeg zelf nummers toe wanneer je wilt.'; ?></p>

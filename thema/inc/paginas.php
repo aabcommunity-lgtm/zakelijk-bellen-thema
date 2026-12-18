@@ -168,14 +168,11 @@ function zb_juridisch( $slug ) {
 				) ),
 				array( '112 bellen', array(
 					'Je kunt met onze dienst 112 bellen. Omdat je via internet belt, ziet de meldkamer niet altijd waar je bent. Zeg daarom altijd eerst je adres.',
-					'Een bureautoestel werkt niet zonder stroom of internet. Bel in dat geval met je mobiele telefoon over het mobiele netwerk.',
+					'De app werkt niet zonder internet. Bel in dat geval met je mobiele telefoon over het mobiele netwerk.',
 				) ),
 				array( 'Storingen en onderhoud', array(
 					'We doen wat we kunnen om je bereikbaar te houden, maar een dienst die via internet loopt kan uitvallen. Onderhoud waar je iets van merkt, kondigen we vooraf aan.' . ( $stor ? ' De actuele stand staat op de pagina <a href="' . esc_url( $stor ) . '">Storingen en onderhoud</a>.' : '' ),
 					'Duurt een storing aan onze kant langer dan twaalf uur, dan krijg je de vergoeding die de wet daarvoor regelt.',
-				) ),
-				array( 'Toestellen', array(
-					'Toestellen die je bij ons koopt, zijn van jou zodra de factuur betaald is. De garantie is die van de fabrikant. Gaat een toestel binnen die termijn stuk, dan regelen wij de reparatie of omruil.',
 				) ),
 				array( 'Aansprakelijkheid', array(
 					'Loopt je bedrijf schade op door een fout van ons, dan vergoeden we de directe schade tot het bedrag dat je in de twaalf maanden daarvoor aan abonnementskosten hebt betaald. Gemiste omzet en andere gevolgschade vergoeden we niet.',
@@ -377,7 +374,7 @@ function zb_vak( $slug ) {
 				array( 'Het spreekuur loopt en de lijn staat roodgloeiend', 'Bellers komen in een wachtrij en horen hoeveelste ze zijn. Niemand krijgt een ingesprektoon en de balie handelt ze één voor één af.' ),
 				array( 'Huisarts of specialist belt met een vraag', 'Zorgverleners kiezen hun eigen optie en hoeven niet in de rij achter patiënten.' ),
 				array( 'Je werkt op twee locaties', 'Eén nummer voor de patiënt. Per dag stel je in welke balie opneemt.' ),
-				array( 'Voicemails met gegevens van patiënten', 'Berichten staan in je eigen omgeving, niet op een toestel in de gang. De afspraken daarover staan in onze verwerkersovereenkomst.' ),
+				array( 'Voicemails met gegevens van patiënten', 'Berichten staan in je eigen omgeving, niet op een antwoordapparaat in de gang. De afspraken daarover staan in onze verwerkersovereenkomst.' ),
 			),
 			'pakket'  => $top,
 			'waarom'  => 'Keuzemenu en wachtrij zitten in dit pakket. Daarmee vang je de drukte op het spreekuur op.',
@@ -395,7 +392,7 @@ function zb_vak( $slug ) {
 			'zaak'    => 'Kapsalon Kim',
 			'welkom'  => 'Hoi, je belt met Kapsalon Kim. We zijn even aan het knippen. Blijf aan de lijn, of spreek na de piep je naam en nummer in. Dan bellen we je vandaag nog terug.',
 			'menu'    => array(),
-			'stappen' => array( array( 'Gaat over in de salon', '20 seconden, op het toestel bij de kassa en op je mobiel' ), array( 'Niemand kan opnemen', 'De beller spreekt iets in. Het bericht komt in je mail en in de app.' ) ),
+			'stappen' => array( array( 'Gaat over in de salon', '20 seconden, op de laptop bij de kassa en op je mobiel' ), array( 'Niemand kan opnemen', 'De beller spreekt iets in. Het bericht komt in je mail en in de app.' ) ),
 			'dicht'   => array( 'Op maandag en na sluitingstijd', 'De beller hoort je openingstijden en dat hij ook online een afspraak kan maken, als je dat aanbiedt.' ),
 			'h2'      => 'Zonder gedoe, want je hebt je handen vol',
 			'punten'  => array(
@@ -414,7 +411,7 @@ function zb_vak( $slug ) {
 			'h1'      => 'Wie belt, komt meteen bij de juiste collega',
 			'lead'    => 'De helft werkt thuis, de ander zit bij een klant. Met ' . $merk . ' gaat het kantoornummer met iedereen mee en ziet de receptie wie vrij is om door te verbinden.',
 			'foto'    => 'vak-kantoor',
-			'alt'     => 'Medewerker werkt aan haar bureau met een bureautoestel naast het beeldscherm',
+			'alt'     => 'Medewerker werkt aan haar bureau achter het beeldscherm',
 			'beller'  => array( 'HB', 'Hoveniersbedrijf Bos', 'kiest 2 · eigen adviseur' ),
 			'zaak'    => 'Van Loon Administraties',
 			'welkom'  => 'Welkom bij Van Loon Administraties. Ben je nog geen klant, toets 1. Voor je eigen adviseur, toets 2. Voor de salarisadministratie, toets 3.',

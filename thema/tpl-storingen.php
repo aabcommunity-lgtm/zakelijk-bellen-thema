@@ -38,7 +38,6 @@ $zb_tijd = zb( 'service_tijd' );
     <ul class="vinkjes">
      <li>Heeft je telefoon of laptop internet? Open een willekeurige website om het te testen.</li>
      <li>Sluit de app helemaal af en open hem opnieuw.</li>
-     <li>Werkt een bureautoestel niet, haal dan de stekker er tien seconden uit.</li>
      <li>Kijk in je omgeving of je lijn niet op dicht staat.</li>
     </ul>
     <p>Ligt je internet eruit, dan gaan gesprekken naar je mobiel of je voicemail, zoals je dat hebt ingesteld. Zo mis je geen klant.</p>
@@ -61,7 +60,7 @@ $zb_tijd = zb( 'service_tijd' );
 
   <section class="stor-112">
    <h2>112 bellen tijdens een storing</h2>
-   <p>Bel 112 bij een storing altijd met je mobiele telefoon over het mobiele netwerk. Een bureautoestel en de app hebben internet nodig. Zeg bij elk gesprek met 112 eerst je adres, want bij bellen via internet ziet de meldkamer niet altijd waar je bent.</p>
+   <p>Bel 112 bij een storing altijd met je mobiele telefoon over het mobiele netwerk. De app heeft internet nodig. Zeg bij elk gesprek met 112 eerst je adres, want bij bellen via internet ziet de meldkamer niet altijd waar je bent.</p>
   </section>
 
   <section class="stor-log">

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZB_VERSIE', '1.0.12' );
+define( 'ZB_VERSIE', '1.0.13' );
 define( 'ZB_BRON', 'https://raw.githubusercontent.com/aabcommunity-lgtm/zakelijk-bellen-thema/main/' );
 
 /* ------------------------------------------------------------------ */
@@ -215,7 +215,7 @@ add_action( 'wp_head', function () {
 	echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( 'assets/fonts/outfit.woff2' ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( get_theme_file_uri( 'assets/img/wolk.svg' ) ) . '">' . "\n";
 	if ( is_front_page() ) {
-		echo '<meta name="description" content="' . esc_attr( 'Zakelijk vast nummer op je mobiel, laptop en bureautoestel. Kies een nummer in je eigen regio en regel openingstijden, voicemail en doorschakelen zelf.' ) . '">' . "\n";
+		echo '<meta name="description" content="' . esc_attr( 'Zakelijk vast nummer op je mobiel en je laptop. Kies een nummer in je eigen regio en regel openingstijden, voicemail en doorschakelen zelf.' ) . '">' . "\n";
 	}
 }, 2 );
 
@@ -301,6 +301,53 @@ add_filter( 'oembed_response_data', function ( $d ) {
 	unset( $d['author_name'], $d['author_url'] );
 	return $d;
 } );
+
+/* Vergelijktabel: per regel in welke pakketten hij zit ("Alles van X" telt mee) */
+function zb_vergelijk() {
+	$pk = zb_pakketten();
+	if ( count( $pk ) < 2 ) {
+		return array();
+	}
+	$heeft = array();
+	$bel   = array();
+	$volg  = array();
+	foreach ( $pk as $i => $p ) {
+		$heeft[ $i ] = array();
+		foreach ( $p['regels'] as $r ) {
+			if ( preg_match( '/^Alles van (.+)$/iu', $r, $m ) ) {
+				foreach ( $pk as $j => $q ) {
+					if ( $j < $i && 0 === strcasecmp( $q['naam'], trim( $m[1] ) ) ) {
+						$heeft[ $i ] = array_merge( $heeft[ $i ], $heeft[ $j ] );
+						if ( isset( $bel[ $j ] ) && 'Onbeperkt' === $bel[ $j ] ) {
+							$bel[ $i ] = 'Onbeperkt';
+						}
+					}
+				}
+			} elseif ( preg_match( '/^Bellen (€.+)$/u', $r, $m ) ) {
+				$bel[ $i ] = $m[1];
+			} elseif ( preg_match( '/^Onbeperkt bellen/iu', $r ) ) {
+				$bel[ $i ] = 'Onbeperkt';
+			} else {
+				$heeft[ $i ][] = $r;
+				if ( ! in_array( $r, $volg, true ) ) {
+					$volg[] = $r;
+				}
+			}
+		}
+	}
+	$rijen = array();
+	if ( count( $bel ) === count( $pk ) ) {
+		$rijen[] = array( 'Bellen binnen Nederland', $bel );
+	}
+	foreach ( $volg as $r ) {
+		$c = array();
+		foreach ( $pk as $i => $p ) {
+			$c[ $i ] = in_array( $r, $heeft[ $i ], true );
+		}
+		$rijen[] = array( $r, $c );
+	}
+	return $rijen;
+}
 
 function zb_pagina_url( $slug ) {
 	$p = get_page_by_path( $slug );
